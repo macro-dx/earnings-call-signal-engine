@@ -1,0 +1,6 @@
+apiVersion: v2
+name: earnings-call-signal-engine
+description: Multi-tenant RBAC-enforced earnings surveillance service with zero-data-retention AI policy
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

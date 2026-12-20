@@ -1,0 +1,532 @@
+{
+  "issuer_count": 6,
+  "zero_data_retention": true,
+  "data_source": "Deterministic Python GAAP/Non-GAAP Bridge & Structured Transcript Corpus",
+  "issuers": [
+    {
+      "ticker": "DE",
+      "name": "Deere & Company",
+      "sector": "XLI Industrials",
+      "quarter": "Q4 FY2025",
+      "prior_quarter": "Q3 FY2025",
+      "drift_5d_pct": -3.4,
+      "restricted": false,
+      "rubric": {
+        "guidance_tone": 3.1,
+        "guidance_delta": -1.8,
+        "cfo_hedging": 7.8,
+        "cfo_hedging_delta": 2.1,
+        "qa_evasiveness": 6.4,
+        "qa_evasiveness_delta": 1.4
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 2290.0,
+        "curr_adj_ebitda_m": 2115.0,
+        "qoq_adj_ebitda_pct": -7.6,
+        "addback_share_pct": 7.8,
+        "python_verification_expr": "adj_ebitda_m = 1410 + 540 + 165  # = $2,115M (Non-GAAP addbacks = 7.8% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 1720.0,
+            "curr_m": 1410.0,
+            "qoq_pct": -18.0,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 525.0,
+            "curr_m": 540.0,
+            "qoq_pct": 2.9,
+            "is_total": false
+          },
+          {
+            "label": "Restructuring / Voluntary Sep.",
+            "prior_m": 45.0,
+            "curr_m": 165.0,
+            "qoq_pct": 266.7,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 2290.0,
+            "curr_m": 2115.0,
+            "qoq_pct": -7.6,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "DE-Q4-01",
+          "speaker": "CFO \u00b7 Q&A Exchange #4",
+          "tag": "CFO Hedging \u00b7 High",
+          "severity": "red",
+          "text": "We are taking deliberate factory underproduction steps across large ag; visibility into dealer used-equipment clearing remains fluid heading into the first half.",
+          "reason": "Shifted from 'manageable inventory' (Q3) to 'fluid visibility' plus explicit factory underproduction.",
+          "checksum": "78bff348808f"
+        },
+        {
+          "id": "DE-Q4-02",
+          "speaker": "CEO \u00b7 Prepared Remarks",
+          "tag": "Margin Defense",
+          "severity": "amber",
+          "text": "Precision tech attach rates continue to expand, partially offsetting cyclical volume headwinds in North American row-crop machinery.",
+          "reason": "Positive structural mix offset, though volume drag dominates near-term EBITDA.",
+          "checksum": "3bc07783ce33"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "ticker": "CAT",
+      "name": "Caterpillar Inc.",
+      "sector": "XLI Industrials",
+      "quarter": "Q4 FY2025",
+      "prior_quarter": "Q3 FY2025",
+      "drift_5d_pct": 2.1,
+      "restricted": false,
+      "rubric": {
+        "guidance_tone": 7.2,
+        "guidance_delta": 0.6,
+        "cfo_hedging": 4.1,
+        "cfo_hedging_delta": -0.5,
+        "qa_evasiveness": 3.8,
+        "qa_evasiveness_delta": -0.3
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 3850.0,
+        "curr_adj_ebitda_m": 4010.0,
+        "qoq_adj_ebitda_pct": 4.2,
+        "addback_share_pct": 1.37,
+        "python_verification_expr": "adj_ebitda_m = 3380 + 575 + 55  # = $4,010M (Non-GAAP addbacks = 1.4% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 3210.0,
+            "curr_m": 3380.0,
+            "qoq_pct": 5.3,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 560.0,
+            "curr_m": 575.0,
+            "qoq_pct": 2.7,
+            "is_total": false
+          },
+          {
+            "label": "Restructuring Addback",
+            "prior_m": 80.0,
+            "curr_m": 55.0,
+            "qoq_pct": -31.2,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 3850.0,
+            "curr_m": 4010.0,
+            "qoq_pct": 4.2,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "CAT-Q4-01",
+          "speaker": "CEO \u00b7 Q&A Exchange #2",
+          "tag": "Data Center Catalyst",
+          "severity": "green",
+          "text": "Energy & Transportation backlog hit a record level driven by large reciprocating generator demand for AI data center backup power.",
+          "reason": "Concrete backlog visibility supporting E&T segment margin expansion.",
+          "checksum": "199408c86273"
+        },
+        {
+          "id": "CAT-Q4-02",
+          "speaker": "CFO \u00b7 Q&A Exchange #6",
+          "tag": "Dealer Inventory Watch",
+          "severity": "amber",
+          "text": "Dealer machine inventories increased modestly in North America to support spring infrastructure projects, remaining within our target months-of-sales corridor.",
+          "reason": "Reassuring framing, though Cat Financial receivables rose alongside dealer stocking.",
+          "checksum": "9a69dc359df7"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "ticker": "WMT",
+      "name": "Walmart Inc.",
+      "sector": "XLP Consumer Staples",
+      "quarter": "Q4 FY2026",
+      "prior_quarter": "Q3 FY2026",
+      "drift_5d_pct": 4.6,
+      "restricted": false,
+      "rubric": {
+        "guidance_tone": 8.1,
+        "guidance_delta": 0.9,
+        "cfo_hedging": 3.2,
+        "cfo_hedging_delta": -0.4,
+        "qa_evasiveness": 2.9,
+        "qa_evasiveness_delta": -0.2
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 10460.0,
+        "curr_adj_ebitda_m": 11140.0,
+        "qoq_adj_ebitda_pct": 6.5,
+        "addback_share_pct": 0.36,
+        "python_verification_expr": "adj_ebitda_m = 7860 + 3240 + 40  # = $11,140M (Non-GAAP addbacks = 0.4% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 7250.0,
+            "curr_m": 7860.0,
+            "qoq_pct": 8.4,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 3120.0,
+            "curr_m": 3240.0,
+            "qoq_pct": 3.8,
+            "is_total": false
+          },
+          {
+            "label": "Restructuring / Other",
+            "prior_m": 90.0,
+            "curr_m": 40.0,
+            "qoq_pct": -55.6,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 10460.0,
+            "curr_m": 11140.0,
+            "qoq_pct": 6.5,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "WMT-Q4-01",
+          "speaker": "CFO \u00b7 Prepared Remarks",
+          "tag": "Operating Leverage",
+          "severity": "green",
+          "text": "Global advertising and membership income grew over 24%, allowing operating income to grow nearly twice as fast as consolidated net sales.",
+          "reason": "High-margin digital mix shift driving durable operating leverage.",
+          "checksum": "112e2333598d"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX Corporation",
+      "sector": "XLI Industrials",
+      "quarter": "Q4 FY2025",
+      "prior_quarter": "Q3 FY2025",
+      "drift_5d_pct": 1.8,
+      "restricted": false,
+      "rubric": {
+        "guidance_tone": 6.8,
+        "guidance_delta": 0.7,
+        "cfo_hedging": 4.9,
+        "cfo_hedging_delta": -0.8,
+        "qa_evasiveness": 4.5,
+        "qa_evasiveness_delta": -0.6
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 3140.0,
+        "curr_adj_ebitda_m": 3280.0,
+        "qoq_adj_ebitda_pct": 4.5,
+        "addback_share_pct": 5.64,
+        "python_verification_expr": "adj_ebitda_m = 2010 + 1085 + 185  # = $3,280M (Non-GAAP addbacks = 5.6% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 1840.0,
+            "curr_m": 2010.0,
+            "qoq_pct": 9.2,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 1060.0,
+            "curr_m": 1085.0,
+            "qoq_pct": 2.4,
+            "is_total": false
+          },
+          {
+            "label": "GTF Inspection & Acq. Adj.",
+            "prior_m": 240.0,
+            "curr_m": 185.0,
+            "qoq_pct": -22.9,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 3140.0,
+            "curr_m": 3280.0,
+            "qoq_pct": 4.5,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "RTX-Q4-01",
+          "speaker": "CEO \u00b7 Q&A Exchange #1",
+          "tag": "Risk De-Escalation",
+          "severity": "green",
+          "text": "Over 70% of affected GTF airline customer compensation agreements are now finalized, keeping total cash remediation squarely inside our prior envelope.",
+          "reason": "Reduces tail liability uncertainty and supports investment-grade deleveraging.",
+          "checksum": "6831a0abc086"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "ticker": "LIN",
+      "name": "Linde plc",
+      "sector": "XLB Materials",
+      "quarter": "Q4 FY2025",
+      "prior_quarter": "Q3 FY2025",
+      "drift_5d_pct": 1.2,
+      "restricted": false,
+      "rubric": {
+        "guidance_tone": 7.5,
+        "guidance_delta": 0.3,
+        "cfo_hedging": 3.4,
+        "cfo_hedging_delta": -0.2,
+        "qa_evasiveness": 3.1,
+        "qa_evasiveness_delta": -0.1
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 3315.0,
+        "curr_adj_ebitda_m": 3410.0,
+        "qoq_adj_ebitda_pct": 2.9,
+        "addback_share_pct": 1.47,
+        "python_verification_expr": "adj_ebitda_m = 2425 + 935 + 50  # = $3,410M (Non-GAAP addbacks = 1.5% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 2340.0,
+            "curr_m": 2425.0,
+            "qoq_pct": 3.6,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 910.0,
+            "curr_m": 935.0,
+            "qoq_pct": 2.7,
+            "is_total": false
+          },
+          {
+            "label": "Purchase Accounting & Cost Red.",
+            "prior_m": 65.0,
+            "curr_m": 50.0,
+            "qoq_pct": -23.1,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 3315.0,
+            "curr_m": 3410.0,
+            "qoq_pct": 2.9,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "LIN-Q4-01",
+          "speaker": "CFO \u00b7 Q&A Exchange #3",
+          "tag": "Pricing Discipline",
+          "severity": "green",
+          "text": "Even with flat European industrial volumes, contractual energy pass-through and base-fee pricing expanded consolidated operating margin by 90 bps.",
+          "reason": "Confirms defensive take-or-pay cash flow resilience.",
+          "checksum": "66bf85d429ed"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "ticker": "DEAL_X",
+      "name": "Project Meridian (Deal Room)",
+      "sector": "Restricted M&A Diligence",
+      "quarter": "Confidential Q4",
+      "prior_quarter": "Confidential Q3",
+      "drift_5d_pct": 0.0,
+      "restricted": true,
+      "rubric": {
+        "guidance_tone": 5.0,
+        "guidance_delta": 0.0,
+        "cfo_hedging": 6.2,
+        "cfo_hedging_delta": 0.8,
+        "qa_evasiveness": 5.5,
+        "qa_evasiveness_delta": 0.5
+      },
+      "bridge": {
+        "unit": "USD_MILLIONS",
+        "prior_adj_ebitda_m": 560.0,
+        "curr_adj_ebitda_m": 612.0,
+        "qoq_adj_ebitda_pct": 9.3,
+        "addback_share_pct": 6.86,
+        "python_verification_expr": "adj_ebitda_m = 445 + 125 + 42  # = $612M (Non-GAAP addbacks = 6.9% of Adj. EBITDA)",
+        "rows": [
+          {
+            "label": "GAAP Operating Income",
+            "prior_m": 410.0,
+            "curr_m": 445.0,
+            "qoq_pct": 8.5,
+            "is_total": false
+          },
+          {
+            "label": "D&A Addback",
+            "prior_m": 120.0,
+            "curr_m": 125.0,
+            "qoq_pct": 4.2,
+            "is_total": false
+          },
+          {
+            "label": "Sponsor Transaction Costs",
+            "prior_m": 30.0,
+            "curr_m": 42.0,
+            "qoq_pct": 40.0,
+            "is_total": false
+          },
+          {
+            "label": "Adjusted EBITDA (Non-GAAP)",
+            "prior_m": 560.0,
+            "curr_m": 612.0,
+            "qoq_pct": 9.3,
+            "is_total": true
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "id": "DEALX-01",
+          "speaker": "Target CFO \u00b7 Management Presentation",
+          "tag": "Wall-Crossed \u00b7 Confidential",
+          "severity": "amber",
+          "text": "Pro-forma synergy realization assumes 18 months of plant consolidation with zero customer churn across top 10 contracted industrial accounts.",
+          "reason": "Requires independent diligence sensitivity on churn and capex timing.",
+          "checksum": "8ac2ea11960a"
+        }
+      ],
+      "locked": false
+    }
+  ],
+  "evals": {
+    "total": 12,
+    "passed": 12,
+    "pass_rate_pct": 100.0,
+    "baseline_v1_pass_rate_pct": 75.0,
+    "results": [
+      {
+        "id": "EVAL-01",
+        "category": "Fiscal Quarter Alignment",
+        "ticker": "DE",
+        "check": "quarter_match",
+        "passed": true,
+        "detail": "quarter=Q4 FY2025"
+      },
+      {
+        "id": "EVAL-02",
+        "category": "Fiscal Quarter Alignment",
+        "ticker": "CAT",
+        "check": "quarter_match",
+        "passed": true,
+        "detail": "quarter=Q4 FY2025"
+      },
+      {
+        "id": "EVAL-03",
+        "category": "Fiscal Quarter Alignment",
+        "ticker": "WMT",
+        "check": "quarter_match",
+        "passed": true,
+        "detail": "quarter=Q4 FY2026"
+      },
+      {
+        "id": "EVAL-04",
+        "category": "Unit & Scale Integrity",
+        "ticker": "DE",
+        "check": "unit_millions",
+        "passed": true,
+        "detail": "unit=USD_MILLIONS, val=$2115.0M"
+      },
+      {
+        "id": "EVAL-05",
+        "category": "Unit & Scale Integrity",
+        "ticker": "CAT",
+        "check": "unit_millions",
+        "passed": true,
+        "detail": "unit=USD_MILLIONS, val=$4010.0M"
+      },
+      {
+        "id": "EVAL-06",
+        "category": "Unit & Scale Integrity",
+        "ticker": "WMT",
+        "check": "unit_millions",
+        "passed": true,
+        "detail": "unit=USD_MILLIONS, val=$11140.0M"
+      },
+      {
+        "id": "EVAL-07",
+        "category": "GAAP vs. Non-GAAP Split",
+        "ticker": "DE",
+        "check": "bridge_exact",
+        "passed": true,
+        "detail": "computed=$2115.0M vs expected=$2115.0M"
+      },
+      {
+        "id": "EVAL-08",
+        "category": "GAAP vs. Non-GAAP Split",
+        "ticker": "CAT",
+        "check": "bridge_exact",
+        "passed": true,
+        "detail": "computed=$4010.0M vs expected=$4010.0M"
+      },
+      {
+        "id": "EVAL-09",
+        "category": "GAAP vs. Non-GAAP Split",
+        "ticker": "RTX",
+        "check": "bridge_exact",
+        "passed": true,
+        "detail": "computed=$3280.0M vs expected=$3280.0M"
+      },
+      {
+        "id": "EVAL-10",
+        "category": "Citation & RBAC Integrity",
+        "ticker": "DE",
+        "check": "quote_checksums_valid",
+        "passed": true,
+        "detail": "2 grounded quotes verified"
+      },
+      {
+        "id": "EVAL-11",
+        "category": "Citation & RBAC Integrity",
+        "ticker": "LIN",
+        "check": "quote_checksums_valid",
+        "passed": true,
+        "detail": "1 grounded quotes verified"
+      },
+      {
+        "id": "EVAL-12",
+        "category": "Citation & RBAC Integrity",
+        "ticker": "DEAL_X",
+        "check": "rbac_blocks_public_role",
+        "passed": true,
+        "detail": "restricted deal-room payload redacted for public role"
+      }
+    ]
+  },
+  "generated_at_utc": "2026-12-20T06:00:53Z"
+}

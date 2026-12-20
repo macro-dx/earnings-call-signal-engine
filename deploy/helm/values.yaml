@@ -1,0 +1,29 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/macro-dx/earnings-call-signal-engine
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+security:
+  zeroDataRetention: true
+  enforceRbacDealRooms: true
+  runAsNonRoot: true
+  readOnlyRootFilesystem: false
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+env:
+  OPENAI_MODEL: "gpt-4o-mini"
+  BRIEF_USER_LIMIT: "2"
+  BRIEF_GLOBAL_DAILY_LIMIT: "20"

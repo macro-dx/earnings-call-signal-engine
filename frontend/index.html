@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earnings Call &amp; Q&amp;A Signal Engine | Fernando Nuno, CFA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../../index.html" class="brand-link">Fernando Nuno, CFA</a>
+        <span class="header-sep" aria-hidden="true">|</span>
+        <nav class="suite-nav" aria-label="App Builds suite">
+          <a href="../sec-redline-agent/index.html" class="suite-tab">SEC Redline Agent</a>
+          <a href="#" class="suite-tab active" aria-current="page">Earnings Signal</a>
+          <span class="suite-tab disabled">IC Memo Agent</span>
+          <span class="suite-tab disabled">Black-Litterman</span>
+          <span class="suite-tab disabled">Factor Attribution</span>
+          <span class="suite-tab disabled">Portfolio Co-Pilot</span>
+        </nav>
+      </div>
+      <div class="header-right">
+        <a href="../../index.html#app-builds" class="nav-link">&larr; Portfolio</a>
+        <a href="https://github.com/macro-dx/earnings-call-signal-engine" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+
+    <!-- 1. Hero + Telemetry & Eval Gate -->
+    <section class="hero-band">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-row"><span class="pulse-dot"></span> AI-Native Investment Research &middot; Build 02</div>
+          <h1 class="page-title">Earnings Call &amp; Q&amp;A Signal Engine</h1>
+          <p class="page-lead">
+            Structured earnings-call surveillance combining deterministic Python GAAP/Non-GAAP math, rubric-scored CFO hedging &amp; Q&amp;A evasiveness, a Human-in-the-Loop (HITL) analyst feedback queue, and an automated numerical hallucination eval harness.
+          </p>
+          <div class="compliance-pills mono">
+            <span class="comp-pill blue">Zero-Retention API Mode</span>
+            <span class="comp-pill">RBAC Deal-Room Guard</span>
+            <span class="comp-pill">K8s / Helm Blueprint</span>
+            <span class="comp-pill">Deterministic Python Math</span>
+          </div>
+        </div>
+
+        <div class="trace-box">
+          <div class="trace-head">
+            <span class="mono">Eval Gate &amp; Cost Telemetry</span>
+            <span id="eval-badge" class="trace-badge mono">12/12 Evals Passing</span>
+          </div>
+          <div class="trace-steps mono">
+            <div class="trace-step"><span><span class="step-ok">&#10003;</span> Quarter &amp; Unit Consistency Eval</span><span>100%</span></div>
+            <div class="trace-step"><span><span class="step-ok">&#10003;</span> GAAP vs. Non-GAAP Bridge Check</span><span>100%</span></div>
+            <div class="trace-step"><span><span class="step-ok">&#10003;</span> Citation Span &amp; RBAC Guard</span><span>100%</span></div>
+            <div class="trace-step"><span>Pipeline Latency / Est. Cost</span><span id="telemetry-stat">390ms &middot; $0.0004</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Issuer Selector + RBAC Role Switcher -->
+    <section class="control-bar">
+      <div id="issuer-pills" class="issuer-pills" role="listbox" aria-label="Select issuer"></div>
+      <div class="rbac-bar">
+        <span class="mono">RBAC Scope:</span>
+        <select id="rbac-role" class="rbac-select" aria-label="Select RBAC scope">
+          <option value="public">Public Research Analyst (Standard)</option>
+          <option value="restricted">Restricted Wall-Crossed (Deal Room)</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="rbac-banner" class="rbac-banner hidden mono"></div>
+
+    <!-- 3. Main Split Workbench -->
+    <section class="workbench-grid">
+
+      <!-- Left: Rubric Scores + Transcript Q&A Evidence + HITL Review -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="call-title" class="card-title">Deere &amp; Company (DE) &middot; Q4 FY2025</h2>
+            <p id="call-sub" class="card-sub mono">Transcript grounded &middot; Post-call 5D drift: -3.4%</p>
+          </div>
+          <span id="hitl-counter" class="tag tag-blue mono">HITL Queue: 0 traces logged</span>
+        </div>
+
+        <div class="pad-body">
+          <div id="score-grid" class="score-grid"></div>
+          <div id="quotes-wrap" class="quotes-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Right: Deterministic GAAP -> Non-GAAP Bridge -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Deterministic GAAP &rarr; Non-GAAP Bridge</h2>
+            <p class="card-sub mono">Computed in Python (zero LLM arithmetic)</p>
+          </div>
+          <span class="tag tag-green mono">Verified</span>
+        </div>
+
+        <div class="pad-body">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Line Item ($M)</th>
+                <th class="num">Prior Qtr</th>
+                <th class="num">Curr Qtr</th>
+                <th class="num">QoQ</th>
+              </tr>
+            </thead>
+            <tbody id="bridge-tbody"></tbody>
+          </table>
+
+          <div class="py-box mono">
+            <div class="py-comment"># Deterministic Python Verification Trace</div>
+            <div id="py-trace">adj_ebitda_m = 1410 + 540 + 165</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Lower FDE Workbench (Eval Harness, Gated Q&A, K8s/Helm Blueprint) -->
+    <section class="card">
+      <div class="wb-tabs" role="tablist">
+        <button type="button" role="tab" class="wb-tab active" data-wb="evals" aria-selected="true">12-Case Eval Harness</button>
+        <button type="button" role="tab" class="wb-tab" data-wb="qa" aria-selected="false">Grounded Transcript Q&amp;A</button>
+        <button type="button" role="tab" class="wb-tab" data-wb="deploy" aria-selected="false">K8s / Helm &amp; RBAC Blueprint</button>
+      </div>
+
+      <!-- Tab 1: Eval Harness -->
+      <div id="wb-evals" class="wb-panel active">
+        <div class="eval-head">
+          <div>
+            <h3 class="wb-title">Automated Numerical Hallucination Eval Suite</h3>
+            <p class="card-sub">Runs in GitHub Actions CI before deployment. Catches quarter mix-ups, $M/$B unit drift, GAAP/Non-GAAP conflation, and RBAC leaks.</p>
+          </div>
+          <span class="tag tag-green mono">v1 Prompt: 75.0% &rarr; v2 Deterministic + Grounded: 100.0%</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Eval ID</th>
+                <th>Category</th>
+                <th>Issuer</th>
+                <th>Verification Check</th>
+                <th>Result</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="evals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Grounded Q&A -->
+      <div id="wb-qa" class="wb-panel">
+        <div class="qa-head">
+          <div>
+            <h3 class="wb-title">Ask a zero-retention transcript question</h3>
+            <p class="card-sub">Answers strictly from pre-verified Python GAAP bridge and grounded quotes. Access code required (2 queries per visitor).</p>
+          </div>
+          <div class="prompt-chips">
+            <button type="button" class="chip-btn" data-q="What drove the QoQ change in Adjusted EBITDA and Non-GAAP addbacks?">EBITDA bridge?</button>
+            <button type="button" class="chip-btn" data-q="Why did the CFO hedging score move this quarter?">CFO hedging?</button>
+          </div>
+        </div>
+        <form id="qa-form" class="qa-form">
+          <input type="text" id="qa-question" class="input-field input-grow" placeholder="Ask about guidance tone, EBITDA addbacks, or Q&A evasiveness..." required />
+          <input type="password" id="qa-code" class="input-field mono input-code" placeholder="Access code" autocomplete="off" required />
+          <button type="submit" class="btn-primary">Run grounded query</button>
+        </form>
+        <div id="qa-status" class="card-sub" style="margin-top: 8px;"></div>
+        <div id="qa-answer" class="qa-answer hidden"></div>
+      </div>
+
+      <!-- Tab 3: K8s / Helm Blueprint -->
+      <div id="wb-deploy" class="wb-panel">
+        <h3 class="wb-title">Enterprise Multi-Tenant Kubernetes &amp; Compliance Blueprint</h3>
+        <p class="card-sub" style="margin-top:4px;margin-bottom:14px;">Included in repository under <code>deploy/Dockerfile</code> and <code>deploy/helm/</code> for air-gapped or VPC deployments.</p>
+        <div class="deploy-grid">
+          <div class="deploy-card">
+            <div class="deploy-k mono">deploy/helm/values.yaml</div>
+            <div class="deploy-v">Enforces <code>runAsNonRoot: true</code> (UID 10001), 2-replica HA pods, Kubernetes Secret injection for API keys, and liveness/readiness probes.</div>
+          </div>
+          <div class="deploy-card">
+            <div class="deploy-k mono">Zero-Data-Retention Headers</div>
+            <div class="deploy-v">Middleware appends <code>X-Data-Retention: zero</code> and <code>X-RBAC-Enforced: true</code> to every API response with zero prompt persistence.</div>
+          </div>
+          <div class="deploy-card">
+            <div class="deploy-k mono">Deal-Room RBAC Isolation</div>
+            <div class="deploy-v">Server-side <code>X-RBAC-Role</code> check redacts restricted issuer bridges and quotes with HTTP 403 for standard research roles.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Source: Deterministic Python GAAP/Non-GAAP Bridge &amp; Structured Transcript Corpus</span>
+      <span class="mono">Zero-data-retention mode &middot; Conflict-free XLP / XLI / XLB universe</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

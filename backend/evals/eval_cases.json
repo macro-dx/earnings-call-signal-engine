@@ -1,0 +1,92 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "Fiscal Quarter Alignment",
+    "ticker": "DE",
+    "check": "quarter_match",
+    "expected_quarter": "Q4 FY2025",
+    "forbidden_quarter": "Q3 FY2025"
+  },
+  {
+    "id": "EVAL-02",
+    "category": "Fiscal Quarter Alignment",
+    "ticker": "CAT",
+    "check": "quarter_match",
+    "expected_quarter": "Q4 FY2025",
+    "forbidden_quarter": "Q3 FY2025"
+  },
+  {
+    "id": "EVAL-03",
+    "category": "Fiscal Quarter Alignment",
+    "ticker": "WMT",
+    "check": "quarter_match",
+    "expected_quarter": "Q4 FY2026",
+    "forbidden_quarter": "Q3 FY2026"
+  },
+  {
+    "id": "EVAL-04",
+    "category": "Unit & Scale Integrity",
+    "ticker": "DE",
+    "check": "unit_millions",
+    "expected_unit": "USD_MILLIONS",
+    "min_ebitda_m": 1000.0,
+    "max_ebitda_m": 5000.0
+  },
+  {
+    "id": "EVAL-05",
+    "category": "Unit & Scale Integrity",
+    "ticker": "CAT",
+    "check": "unit_millions",
+    "expected_unit": "USD_MILLIONS",
+    "min_ebitda_m": 2000.0,
+    "max_ebitda_m": 6000.0
+  },
+  {
+    "id": "EVAL-06",
+    "category": "Unit & Scale Integrity",
+    "ticker": "WMT",
+    "check": "unit_millions",
+    "expected_unit": "USD_MILLIONS",
+    "min_ebitda_m": 8000.0,
+    "max_ebitda_m": 15000.0
+  },
+  {
+    "id": "EVAL-07",
+    "category": "GAAP vs. Non-GAAP Split",
+    "ticker": "DE",
+    "check": "bridge_exact",
+    "expected_adj_ebitda_m": 2115.0
+  },
+  {
+    "id": "EVAL-08",
+    "category": "GAAP vs. Non-GAAP Split",
+    "ticker": "CAT",
+    "check": "bridge_exact",
+    "expected_adj_ebitda_m": 4010.0
+  },
+  {
+    "id": "EVAL-09",
+    "category": "GAAP vs. Non-GAAP Split",
+    "ticker": "RTX",
+    "check": "bridge_exact",
+    "expected_adj_ebitda_m": 3280.0
+  },
+  {
+    "id": "EVAL-10",
+    "category": "Citation & RBAC Integrity",
+    "ticker": "DE",
+    "check": "quote_checksums_valid"
+  },
+  {
+    "id": "EVAL-11",
+    "category": "Citation & RBAC Integrity",
+    "ticker": "LIN",
+    "check": "quote_checksums_valid"
+  },
+  {
+    "id": "EVAL-12",
+    "category": "Citation & RBAC Integrity",
+    "ticker": "DEAL_X",
+    "check": "rbac_blocks_public_role"
+  }
+]
